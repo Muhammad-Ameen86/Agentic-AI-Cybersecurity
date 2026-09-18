@@ -4,6 +4,8 @@ from ..schemas.requests import PredictRequest
 from ..services.prediction_service import predict_flow
 from ..api.websocket import broadcast_threat_event
 
+from starlette.concurrency import run_in_threadpool
+
 logger = logging.getLogger("sentinel.predict")
 router = APIRouter()
 
@@ -11,7 +13,9 @@ router = APIRouter()
 @router.post("/")
 async def predict(payload: PredictRequest, request: Request):
     try:
-        result = predict_flow(payload.data, request)
+        # predict_flow is synchronous and slow (especially LLM API calls).
+        # We MUST run it in a threadpool so it doesn't block the main FastAPI event loop!
+        result = await run_in_threadpool(predict_flow, payload.data, request)
 
         await broadcast_threat_event(
             srcip      = result["srcip"],

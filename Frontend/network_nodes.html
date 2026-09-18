@@ -74,7 +74,7 @@
         .glass-panel {
             background: rgba(19, 27, 46, 0.75);
             backdrop-filter: blur(16px);
-            border: 1px solid rgba(65, 71, 84, 0.4);
+            border: 1px solid rgba(65, 71, 84, 0.8);
         }
 
         .cyber-glow {
@@ -204,13 +204,13 @@
                 </div>
                 <div>
                     <h1 class="text-primary font-headline font-bold tracking-tight">The Sentinel</h1>
-                    <p class="text-[10px] text-secondary tracking-[0.2em] uppercase opacity-70">Sentinel Operations</p>
+                    <p class="text-xs text-secondary tracking-[0.2em] uppercase font-medium">Sentinel Operations</p>
                 </div>
             </div>
         </div>
         <nav class="flex-1 px-4 space-y-1">
             <a href="dashboard.html"
-                class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary/70 hover:text-primary hover:bg-surface transition-all">
+                class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:text-primary hover:bg-surface transition-all">
                 <span class="material-symbols-outlined"
                     style="font-size:20px">space_dashboard</span><span>Dashboard</span>
             </a>
@@ -219,14 +219,14 @@
                 <span class="material-symbols-outlined msf" style="font-size:20px">lan</span><span>Network Nodes</span>
             </a>
             <a href="ml_models.html"
-                class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary/70 hover:text-primary hover:bg-surface transition-all">
+                class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:text-primary hover:bg-surface transition-all">
                 <span class="material-symbols-outlined" style="font-size:20px">psychology</span><span>ML Models</span>
             </a>
             <a href="policies.html"
-                class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary/70 hover:text-primary hover:bg-surface transition-all">
+                class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:text-primary hover:bg-surface transition-all">
                 <span class="material-symbols-outlined" style="font-size:20px">gavel</span><span>Policies</span>
             </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary/70 hover:text-primary hover:bg-surface transition-all" href="settings.html">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:text-primary hover:bg-surface transition-all" href="settings.html">
                 <span class="material-symbols-outlined">settings</span><span>Settings</span>
             </a>
         </nav>
@@ -305,7 +305,7 @@
                         </div>
                         <!-- Menu Items -->
                         <div class="py-2">
-                            <button onclick="window.location.href=\'settings.html\'"
+                            <button onclick="window.location.href='settings.html'"
                                 class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-secondary hover:text-primary hover:bg-white/5 transition-colors text-left">
                                 <span class="material-symbols-outlined" style="font-size:18px">manage_accounts</span>
                                 Account Settings
@@ -370,28 +370,28 @@
             <div class="grid grid-cols-4 gap-4">
                 <div class="glass-panel p-4 rounded-xl border-t-2 border-t-error">
                     <p
-                        class="text-[10px] text-secondary uppercase tracking-widest opacity-70 mb-1 flex items-center gap-1">
+                        class="text-xs text-secondary uppercase tracking-widest font-bold mb-1 flex items-center gap-1">
                         <span class="material-symbols-outlined msf text-error"
                             style="font-size:13px">block</span>Blocked</p>
                     <h3 class="font-headline text-3xl font-bold text-error" id="count-block">—</h3>
                 </div>
                 <div class="glass-panel p-4 rounded-xl border-t-2 border-t-yellow-500">
                     <p
-                        class="text-[10px] text-secondary uppercase tracking-widest opacity-70 mb-1 flex items-center gap-1">
+                        class="text-xs text-secondary uppercase tracking-widest font-bold mb-1 flex items-center gap-1">
                         <span class="material-symbols-outlined msf text-yellow-400"
                             style="font-size:13px">warning</span>Alerted</p>
                     <h3 class="font-headline text-3xl font-bold text-yellow-400" id="count-alert">—</h3>
                 </div>
                 <div class="glass-panel p-4 rounded-xl border-t-2 border-t-primary">
                     <p
-                        class="text-[10px] text-secondary uppercase tracking-widest opacity-70 mb-1 flex items-center gap-1">
+                        class="text-xs text-secondary uppercase tracking-widest font-bold mb-1 flex items-center gap-1">
                         <span class="material-symbols-outlined msf text-primary"
                             style="font-size:13px">visibility</span>Watchlisted</p>
                     <h3 class="font-headline text-3xl font-bold text-primary" id="count-monitor">—</h3>
                 </div>
                 <div class="glass-panel p-4 rounded-xl border-t-2 border-t-tertiary">
                     <p
-                        class="text-[10px] text-secondary uppercase tracking-widest opacity-70 mb-1 flex items-center gap-1">
+                        class="text-xs text-secondary uppercase tracking-widest font-bold mb-1 flex items-center gap-1">
                         <span class="material-symbols-outlined msf text-tertiary"
                             style="font-size:13px">check_circle</span>Allowed</p>
                     <h3 class="font-headline text-3xl font-bold text-tertiary" id="count-allow">—</h3>
@@ -438,7 +438,7 @@
                     <div class="overflow-auto custom-scrollbar" style="max-height:500px">
                         <table class="w-full text-left">
                             <thead class="sticky top-0">
-                                <tr class="bg-[#060e20] text-secondary/70 text-[10px] uppercase tracking-wider">
+                                <tr class="bg-[#060e20] text-secondary text-xs uppercase tracking-wider font-bold">
                                     <th class="px-5 py-3">IP Address</th>
                                     <th class="px-5 py-3">Status</th>
                                     <th class="px-5 py-3">Requests</th>
@@ -474,27 +474,27 @@
                 <div class="grid grid-cols-6 gap-4 mb-6">
                     <div class="glass-panel p-3 rounded-lg text-center">
                         <div class="text-xl font-bold font-headline text-primary" id="d-requests">—</div>
-                        <div class="text-[9px] text-secondary/60 uppercase mt-1">Requests</div>
+                        <div class="text-xs text-secondary uppercase mt-1 font-bold">Requests</div>
                     </div>
                     <div class="glass-panel p-3 rounded-lg text-center">
                         <div class="text-xl font-bold font-headline text-yellow-400" id="d-attacks">—</div>
-                        <div class="text-[9px] text-secondary/60 uppercase mt-1">Attacks</div>
+                        <div class="text-xs text-secondary uppercase mt-1 font-bold">Attacks</div>
                     </div>
                     <div class="glass-panel p-3 rounded-lg text-center">
                         <div class="text-xl font-bold font-headline text-error" id="d-blocks">—</div>
-                        <div class="text-[9px] text-secondary/60 uppercase mt-1">Blocks</div>
+                        <div class="text-xs text-secondary uppercase mt-1 font-bold">Blocks</div>
                     </div>
                     <div class="glass-panel p-3 rounded-lg text-center">
                         <div class="text-xl font-bold font-headline text-tertiary" id="d-conf">—</div>
-                        <div class="text-[9px] text-secondary/60 uppercase mt-1">Avg Conf</div>
+                        <div class="text-xs text-secondary uppercase mt-1 font-bold">Avg Conf</div>
                     </div>
                     <div class="glass-panel p-3 rounded-lg text-center">
                         <div class="text-xl font-bold font-headline" id="d-esc">—</div>
-                        <div class="text-[9px] text-secondary/60 uppercase mt-1">Escalation Risk</div>
+                        <div class="text-xs text-secondary uppercase mt-1 font-bold">Escalation Risk</div>
                     </div>
                     <div class="glass-panel p-3 rounded-lg text-center">
                         <div class="text-xl font-bold font-headline" id="d-fp">—</div>
-                        <div class="text-[9px] text-secondary/60 uppercase mt-1">False +ve</div>
+                        <div class="text-xs text-secondary uppercase mt-1 font-bold">False +ve</div>
                     </div>
                 </div>
                 <div class="flex gap-3">
@@ -525,14 +525,14 @@
         </div>
     </main>
 
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+
     <script>
         const API = 'http://localhost:8000';
         let allNodes = {};
         let selectedIP = null;
 
         // ── USER SESSION ─────────────────────────────────────────
-        const SESSION = JSON.parse(sessionStorage.getItem('sentinel_user') || '{}');
+        const SESSION = JSON.parse(sessionStorage.getItem('sentinel_user') || localStorage.getItem('sentinel_user') || '{}');
         if (SESSION.username) {
             ['nav-username', 'dd-name'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = SESSION.username; });
             const initials = (SESSION.username || 'MA').slice(0, 2).toUpperCase();
@@ -616,7 +616,21 @@
             const container = document.getElementById('topology-nodes');
             svg.innerHTML = ''; container.innerHTML = '';
 
-            const entries = Object.entries(nodes).slice(0, 15);
+            const allEntries = Object.entries(nodes);
+            
+            const blocked = allEntries.filter(e => e[1].blocks > 0)
+                .sort((a, b) => (b[1].requests || 0) - (a[1].requests || 0))
+                .slice(0, 4);
+                
+            const alerted = allEntries.filter(e => e[1].alerts > 0 && !(e[1].blocks > 0))
+                .sort((a, b) => (b[1].requests || 0) - (a[1].requests || 0))
+                .slice(0, 10);
+                
+            const allowed = allEntries.filter(e => !(e[1].blocks > 0) && !(e[1].alerts > 0))
+                .sort((a, b) => (b[1].requests || 0) - (a[1].requests || 0))
+                .slice(0, 6);
+
+            const entries = [...blocked, ...alerted, ...allowed];
             const cx = 250, cy = 230;
 
             // Draw orbital rings
@@ -702,23 +716,23 @@
         async function markFalsePositive() {
             if (!selectedIP) return;
             try {
-                await fetch(`${API}/evaluation/feedback/false-positive/${selectedIP}`, { method: 'POST' });
+                const res = await fetch(`${API}/evaluation/feedback/false-positive/${selectedIP}`, { method: 'POST' });
+                if (!res.ok) throw new Error(await res.text());
                 alert(`False positive recorded for ${selectedIP}`);
                 loadNodes();
-            } catch (e) { alert('Backend error'); }
+                closeDetail();
+            } catch (e) { alert('Backend error: ' + e.message); }
         }
 
         async function blockSelectedIP() {
             if (!selectedIP) return;
-            if (confirm(`Force block ${selectedIP}? This will send a block prediction.`)) {
+            if (confirm(`Force isolate ${selectedIP}? This will remove it from active threats.`)) {
                 try {
-                    await fetch(`${API}/predict/`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ data: { srcip: selectedIP, sbytes: 999999, proto: 'tcp' }, dataset: 'unsw' })
-                    });
+                    const res = await fetch(`${API}/evaluation/feedback/isolate/${selectedIP}`, { method: 'POST' });
+                    if (!res.ok) throw new Error(await res.text());
                     loadNodes();
-                } catch (e) { alert('Backend error'); }
+                    closeDetail();
+                } catch (e) { alert('Backend error: ' + e.message); }
             }
         }
 
@@ -753,9 +767,9 @@
             a.click();
         }
 
-        // ── AUTO-REFRESH (30 seconds) ────────────────────────────
+        // ── AUTO-REFRESH (5 seconds) ────────────────────────────
         loadNodes();
-        setInterval(loadNodes, 30000);
+        setInterval(loadNodes, 5000);
 
         // Traffic chart auto-update every 30s
         let trafficChart = null;
@@ -801,7 +815,7 @@
 <script>
 
         // ── GLOBAL SESSION POPULATION ─────────────────────────────────────────
-        const _GLOBAL_SESSION = JSON.parse(sessionStorage.getItem('sentinel_user') || '{}');
+        const _GLOBAL_SESSION = JSON.parse(sessionStorage.getItem('sentinel_user') || localStorage.getItem('sentinel_user') || '{}');
         if (_GLOBAL_SESSION.username) {
             ['nav-username', 'dd-name'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = _GLOBAL_SESSION.username; });
             const ini = (_GLOBAL_SESSION.username || 'MA').slice(0, 2).toUpperCase();['nav-avatar', 'dd-avatar'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = ini; });
@@ -825,6 +839,7 @@
 
         function signOut() {
             sessionStorage.removeItem('sentinel_user');
+            localStorage.removeItem('sentinel_user');
             window.location.href = 'login.html';
         }
 

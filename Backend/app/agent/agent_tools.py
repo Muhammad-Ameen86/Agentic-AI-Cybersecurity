@@ -70,7 +70,7 @@ IP History for {srcip}:
   Last seen         : {summary['last_seen'] or 'Now'}
 """.strip()
 
-    logger.debug(f"[Tool:get_ip_history] {srcip} → {summary['attacks']} attacks")
+    logger.debug(f"[Tool:get_ip_history] {srcip} -> {summary['attacks']} attacks")
     return result
 
 
@@ -128,7 +128,7 @@ Threat Assessment for {srcip}:
   All Model Scores  : {model_scores}
 """.strip()
 
-    logger.debug(f"[Tool:assess_threat] {srcip} → {severity} ({conf_pct:.1f}%)")
+    logger.debug(f"[Tool:assess_threat] {srcip} -> {severity} ({conf_pct:.1f}%)")
     return result
 
 
@@ -185,7 +185,7 @@ Escalation Analysis for {srcip}:
   Avg Confidence    : {avg_conf}
 """.strip()
 
-    logger.debug(f"[Tool:check_escalation] {srcip} → escalating={escalating}")
+    logger.debug(f"[Tool:check_escalation] {srcip} -> escalating={escalating}")
     return result
 
 

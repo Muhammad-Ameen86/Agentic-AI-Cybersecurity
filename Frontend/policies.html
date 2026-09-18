@@ -74,7 +74,7 @@
         .glass-panel {
             background: rgba(19, 27, 46, 0.75);
             backdrop-filter: blur(16px);
-            border: 1px solid rgba(65, 71, 84, 0.4);
+            border: 1px solid rgba(65, 71, 84, 0.8);
         }
 
         .cyber-glow {
@@ -235,25 +235,25 @@
                 </div>
                 <div>
                     <h1 class="text-primary font-headline font-bold tracking-tight">The Sentinel</h1>
-                    <p class="text-[10px] text-secondary tracking-[0.2em] uppercase opacity-70">Sentinel Operations</p>
+                    <p class="text-xs text-secondary tracking-[0.2em] uppercase font-medium">Sentinel Operations</p>
                 </div>
             </div>
         </div>
         <nav class="flex-1 px-4 space-y-1">
             <a href="dashboard.html"
-                class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary/70 hover:text-primary hover:bg-surface transition-all"><span
+                class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:text-primary hover:bg-surface transition-all"><span
                     class="material-symbols-outlined"
                     style="font-size:20px">space_dashboard</span><span>Dashboard</span></a>
             <a href="network_nodes.html"
-                class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary/70 hover:text-primary hover:bg-surface transition-all"><span
+                class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:text-primary hover:bg-surface transition-all"><span
                     class="material-symbols-outlined" style="font-size:20px">lan</span><span>Network Nodes</span></a>
             <a href="ml_models.html"
-                class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary/70 hover:text-primary hover:bg-surface transition-all"><span
+                class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:text-primary hover:bg-surface transition-all"><span
                     class="material-symbols-outlined" style="font-size:20px">psychology</span><span>ML Models</span></a>
             <a href="policies.html"
                 class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary bg-primary/10 border-l-4 border-primary font-medium transition-all"><span
                     class="material-symbols-outlined msf" style="font-size:20px">gavel</span><span>Policies</span></a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary/70 hover:text-primary hover:bg-surface transition-all" href="settings.html">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:text-primary hover:bg-surface transition-all" href="settings.html">
                 <span class="material-symbols-outlined">settings</span><span>Settings</span>
             </a>
         </nav>
@@ -321,7 +321,7 @@
                         </div>
                         <!-- Menu Items -->
                         <div class="py-2">
-                            <button onclick="window.location.href=\'settings.html\'"
+                            <button onclick="window.location.href='settings.html'"
                                 class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-secondary hover:text-primary hover:bg-white/5 transition-colors text-left">
                                 <span class="material-symbols-outlined" style="font-size:18px">manage_accounts</span>
                                 Account Settings
@@ -483,7 +483,7 @@
                                 </div>
                                 <input type="range" id="w-confidence" min="0" max="100" value="60" class="range-monitor"
                                     oninput="onWeightChange()" />
-                                <p class="text-[10px] text-secondary/50 mt-1">How much the ML prediction confidence
+                                <p class="text-xs text-secondary/80 mt-1">How much the ML prediction confidence
                                     influences the final decision</p>
                             </div>
                             <div>
@@ -493,7 +493,7 @@
                                 </div>
                                 <input type="range" id="w-freq" min="0" max="100" value="25" class="range-alert"
                                     oninput="onWeightChange()" />
-                                <p class="text-[10px] text-secondary/50 mt-1">Weight of how often this IP has previously triggered attack detections</p>
+                                <p class="text-xs text-secondary/80 mt-1">Weight of how often this IP has previously triggered attack detections</p>
                             </div>
                             <div>
                                 <div class="flex justify-between items-center mb-1">
@@ -502,7 +502,7 @@
                                 </div>
                                 <input type="range" id="w-block" min="0" max="100" value="15" class="range-block"
                                     oninput="onWeightChange()" />
-                                <p class="text-[10px] text-secondary/50 mt-1">Number of times this IP has been
+                                <p class="text-xs text-secondary/80 mt-1">Number of times this IP has been
                                     previously blocked</p>
                             </div>
                             <div class="flex items-center gap-2 p-2 rounded border" id="weight-sum-indicator">
@@ -523,26 +523,26 @@
                         <div class="grid grid-cols-3 gap-4">
                             <div>
                                 <label
-                                    class="text-[10px] text-secondary/60 uppercase tracking-widest font-bold block mb-1">Repeat
+                                    class="text-xs text-secondary uppercase tracking-widest font-bold block mb-1">Repeat
                                     Attack Limit</label>
                                 <input type="number" id="rule-repeat" value="2" min="1" max="10"
                                     class="w-full bg-surface border border-outline-variant/30 rounded-lg px-3 py-2 text-sm font-mono focus:border-primary focus:ring-1 focus:ring-primary" />
-                                <p class="text-[10px] text-secondary/50 mt-1">Attacks before escalation</p>
+                                <p class="text-xs text-secondary/80 mt-1">Attacks before escalation</p>
                             </div>
                             <div>
                                 <label
-                                    class="text-[10px] text-secondary/60 uppercase tracking-widest font-bold block mb-1">Strict Mode Trigger Count</label>
+                                    class="text-xs text-secondary uppercase tracking-widest font-bold block mb-1">Strict Mode Trigger Count</label>
                                 <input type="number" id="rule-max-blocks" value="3" min="1" max="10"
                                     class="w-full bg-surface border border-outline-variant/30 rounded-lg px-3 py-2 text-sm font-mono focus:border-primary focus:ring-1 focus:ring-primary" />
-                                <p class="text-[10px] text-secondary/50 mt-1">Blocks before strict mode</p>
+                                <p class="text-xs text-secondary/80 mt-1">Blocks before strict mode</p>
                             </div>
                             <div>
                                 <label
-                                    class="text-[10px] text-secondary/60 uppercase tracking-widest font-bold block mb-1">Burst
+                                    class="text-xs text-secondary uppercase tracking-widest font-bold block mb-1">Burst
                                     Threshold</label>
                                 <input type="number" id="rule-burst" value="100" min="10" max="1000"
                                     class="w-full bg-surface border border-outline-variant/30 rounded-lg px-3 py-2 text-sm font-mono focus:border-primary focus:ring-1 focus:ring-primary" />
-                                <p class="text-[10px] text-secondary/50 mt-1">Req/5min = DDoS burst</p>
+                                <p class="text-xs text-secondary/80 mt-1">Req/5min = DDoS burst</p>
                             </div>
                         </div>
                     </div>
@@ -616,23 +616,23 @@
                         <div class="space-y-3" id="policy-rules-list">
                             <div class="policy-rule rule-active p-3 rounded-r-lg">
                                 <div class="text-xs font-bold text-primary mb-0.5">CONFIDENCE MAJORITY RULE</div>
-                                <div class="text-[10px] text-secondary/60">ML model confidence contributes 60% to the final risk score. High-confidence attack predictions can push the score above threshold without relying solely on behavioral history.</div>
+                                <div class="text-xs text-secondary/90">ML model confidence contributes 60% to the final risk score. High-confidence attack predictions can push the score above threshold without relying solely on behavioral history.</div>
                             </div>
                             <div class="policy-rule rule-active p-3 rounded-r-lg">
                                 <div class="text-xs font-bold text-primary mb-0.5">ESCALATION GUARD</div>
-                                <div class="text-[10px] text-secondary/60">IPs with a rising attack frequency score are automatically elevated to a minimum ALERT status, bypassing lower thresholds regardless of current risk score.</div>
+                                <div class="text-xs text-secondary/90">IPs with a rising attack frequency score are automatically elevated to a minimum ALERT status, bypassing lower thresholds regardless of current risk score.</div>
                             </div>
                             <div class="policy-rule rule-warning p-3 rounded-r-lg">
                                 <div class="text-xs font-bold text-yellow-400 mb-0.5">FALSE POSITIVE PROTECTION</div>
-                                <div class="text-[10px] text-secondary/60">IPs previously marked as false positives receive a rate-limit response instead of a block on subsequent detections, protecting against misclassification of benign traffic.</div>
+                                <div class="text-xs text-secondary/90">IPs previously marked as false positives receive a rate-limit response instead of a block on subsequent detections, protecting against misclassification of benign traffic.</div>
                             </div>
                             <div class="policy-rule rule-critical p-3 rounded-r-lg">
                                 <div class="text-xs font-bold text-error mb-0.5">BURST DETECTION</div>
-                                <div class="text-[10px] text-secondary/60">Any IP that sends more than 100 requests within a 5-minute window is immediately blocked, regardless of ML confidence. This prevents volumetric DDoS attacks from flooding the system.</div>
+                                <div class="text-xs text-secondary/90">Any IP that sends more than 100 requests within a 5-minute window is immediately blocked, regardless of ML confidence. This prevents volumetric DDoS attacks from flooding the system.</div>
                             </div>
                             <div class="policy-rule rule-active p-3 rounded-r-lg">
                                 <div class="text-xs font-bold text-primary mb-0.5">STRICT MODE TRIGGER</div>
-                                <div class="text-[10px] text-secondary/60">After 3 confirmed block events, an IP enters strict mode. All subsequent attack detections from that IP trigger an immediate block response with no intermediate steps.</div>
+                                <div class="text-xs text-secondary/90">After 3 confirmed block events, an IP enters strict mode. All subsequent attack detections from that IP trigger an immediate block response with no intermediate steps.</div>
                             </div>
                         </div>
                     </div>
@@ -789,7 +789,7 @@
         const API = 'http://localhost:8000';
 
         // ── USER SESSION ─────────────────────────────────────────
-        const SESSION = JSON.parse(sessionStorage.getItem('sentinel_user') || '{}');
+        const SESSION = JSON.parse(sessionStorage.getItem('sentinel_user') || localStorage.getItem('sentinel_user') || '{}');
         if (SESSION.username) {
             ['nav-username', 'dd-name'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = SESSION.username; });
             const ini = (SESSION.username || 'MA').slice(0, 2).toUpperCase();['nav-avatar', 'dd-avatar'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = ini; });
@@ -969,7 +969,7 @@
 <script>
 
         // ── GLOBAL SESSION POPULATION ─────────────────────────────────────────
-        const _GLOBAL_SESSION = JSON.parse(sessionStorage.getItem('sentinel_user') || '{}');
+        const _GLOBAL_SESSION = JSON.parse(sessionStorage.getItem('sentinel_user') || localStorage.getItem('sentinel_user') || '{}');
         if (_GLOBAL_SESSION.username) {
             ['nav-username', 'dd-name'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = _GLOBAL_SESSION.username; });
             const ini = (_GLOBAL_SESSION.username || 'MA').slice(0, 2).toUpperCase();['nav-avatar', 'dd-avatar'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = ini; });
@@ -993,6 +993,7 @@
 
         function signOut() {
             sessionStorage.removeItem('sentinel_user');
+            localStorage.removeItem('sentinel_user');
             window.location.href = 'login.html';
         }
 

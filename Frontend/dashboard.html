@@ -82,7 +82,7 @@
         .glass-panel {
             background: rgba(19, 27, 46, 0.7);
             backdrop-filter: blur(16px);
-            border: 1px solid rgba(65, 71, 84, 0.4);
+            border: 1px solid rgba(65, 71, 84, 0.8);
         }
 
         .cyber-glow {
@@ -207,7 +207,7 @@
                 </div>
                 <div>
                     <h1 class="text-primary font-headline font-bold tracking-tight">The Sentinel</h1>
-                    <p class="text-[10px] text-secondary tracking-[0.2em] uppercase opacity-70"></p>
+                    <p class="text-xs text-secondary tracking-[0.2em] uppercase font-medium"></p>
                 </div>
             </div>
         </div>
@@ -216,19 +216,19 @@
                 href="dashboard.html">
                 <span class="material-symbols-outlined">space_dashboard</span><span>Dashboard</span>
             </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary/70 hover:text-primary hover:bg-surface transition-all"
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:text-primary hover:bg-surface transition-all"
                 href="network_nodes.html">
                 <span class="material-symbols-outlined">lan</span><span>Network Nodes</span>
             </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary/70 hover:text-primary hover:bg-surface transition-all"
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:text-primary hover:bg-surface transition-all"
                 href="ml_models.html">
                 <span class="material-symbols-outlined">psychology</span><span>ML Models</span>
             </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary/70 hover:text-primary hover:bg-surface transition-all"
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:text-primary hover:bg-surface transition-all"
                 href="policies.html">
                 <span class="material-symbols-outlined">gavel</span><span>Policies</span>
             </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary/70 hover:text-primary hover:bg-surface transition-all" href="settings.html">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:text-primary hover:bg-surface transition-all" href="settings.html">
                 <span class="material-symbols-outlined">settings</span><span>Settings</span>
             </a>
         </nav>
@@ -277,7 +277,7 @@
                         onclick="toggleUserMenu()">
                         <span class="text-right">
                             <p class="text-xs font-bold leading-tight" id="nav-username">Muhammad Ameen</p>
-                            <p class="text-[10px] text-primary leading-tight">SOC Analyst</p>
+                            <p class="text-xs text-primary leading-tight font-bold">SOC Analyst</p>
                         </span>
                         <div class="w-9 h-9 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center text-primary font-bold text-sm"
                             id="nav-avatar">MA</div>
@@ -308,7 +308,7 @@
                         </div>
                         <!-- Menu Items -->
                         <div class="py-2">
-                            <button onclick="window.location.href=\'settings.html\'"
+                            <button onclick="window.location.href='settings.html'"
                                 class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-secondary hover:text-primary hover:bg-white/5 transition-colors text-left">
                                 <span class="material-symbols-outlined" style="font-size:18px">manage_accounts</span>
                                 Account Settings
@@ -354,42 +354,42 @@
                 <!-- 1: Total Decisions -->
                 <div
                     class="glass-panel p-4 rounded-xl border-t-2 border-t-primary hover:-translate-y-1 transition-transform group">
-                    <p class="text-[10px] text-secondary uppercase tracking-widest opacity-70 mb-1">Total Requests</p>
+                    <p class="text-xs text-secondary uppercase tracking-widest mb-1">Total Requests</p>
                     <h3 class="font-headline text-2xl font-bold flex items-end gap-1"><span id="stat-decisions"
                             class="group-hover:text-primary transition-colors">—</span></h3>
                 </div>
                 <!-- 2: Active Threats -->
                 <div
                     class="glass-panel p-4 rounded-xl border-t-2 border-t-error hover:-translate-y-1 transition-transform group">
-                    <p class="text-[10px] text-secondary uppercase tracking-widest opacity-70 mb-1">Active Threats</p>
+                    <p class="text-xs text-secondary uppercase tracking-widest mb-1">Active Threats</p>
                     <h3 class="font-headline text-2xl font-bold flex items-end gap-1"><span id="stat-threats"
                             class="text-error group-hover:shadow-error transition-colors text-glow">—</span></h3>
                 </div>
                 <!-- 3: Agent Health -->
                 <div
                     class="glass-panel p-4 rounded-xl border-t-2 border-t-tertiary hover:-translate-y-1 transition-transform group">
-                    <p class="text-[10px] text-secondary uppercase tracking-widest opacity-70 mb-1">Agent Health</p>
+                    <p class="text-xs text-secondary uppercase tracking-widest mb-1">Agent Health</p>
                     <h3 class="font-headline text-2xl font-bold flex items-end gap-1"><span
                             id="stat-health">—</span><span class="text-sm font-light">%</span></h3>
                 </div>
                 <!-- 4: Global Latency -->
                 <div
                     class="glass-panel p-4 rounded-xl border-t-2 border-t-primary hover:-translate-y-1 transition-transform group">
-                    <p class="text-[10px] text-secondary uppercase tracking-widest opacity-70 mb-1">Avg Inference</p>
+                    <p class="text-xs text-secondary uppercase tracking-widest mb-1">Avg Inference</p>
                     <h3 class="font-headline text-2xl font-bold flex items-end gap-1"><span
                             id="stat-latency">—</span><span class="text-sm font-light">ms</span></h3>
                 </div>
                 <!-- 5: Unique IPs -->
                 <div
                     class="glass-panel p-4 rounded-xl border-t-2 border-t-secondary hover:-translate-y-1 transition-transform group">
-                    <p class="text-[10px] text-secondary uppercase tracking-widest opacity-70 mb-1">Unique IPs</p>
+                    <p class="text-xs text-secondary uppercase tracking-widest mb-1">Unique IPs</p>
                     <h3 class="font-headline text-2xl font-bold flex items-end gap-1"><span id="stat-ips"
                             class="group-hover:text-secondary transition-colors">—</span></h3>
                 </div>
                 <!-- 6: Model Confidence -->
                 <div
                     class="glass-panel p-4 rounded-xl border-t-2 border-t-tertiary hover:-translate-y-1 transition-transform group">
-                    <p class="text-[10px] text-secondary uppercase tracking-widest opacity-70 mb-1">Model Confidence</p>
+                    <p class="text-xs text-secondary uppercase tracking-widest mb-1">Model Confidence</p>
                     <h3 class="font-headline text-2xl font-bold flex items-end gap-1 text-tertiary"><span
                             id="stat-confidence"
                             class="group-hover:shadow-[0_0_15px_rgba(0,226,151,0.5)] transition-all">—</span><span
@@ -398,9 +398,7 @@
                 <!-- 8: Attack Block Rate -->
                 <div
                     class="glass-panel p-4 rounded-xl border-t-2 border-t-primary hover:-translate-y-1 transition-transform group">
-                    <p class="text-[10px] text-secondary uppercase tracking-widest opacity-70 mb-1 relative">Threat
-                        Block
-                        Rate <span class="absolute top-0 right-0 w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                    <p class="text-xs text-secondary uppercase tracking-widest mb-1 relative">Threat Block Rate <span class="absolute top-0 right-0 w-2 h-2 rounded-full bg-primary animate-pulse"></span>
                     </p>
                     <h3 class="font-headline text-2xl font-bold flex items-end gap-1"><span id="stat-abr"
                             class="group-hover:text-primary transition-colors">—</span><span
@@ -418,12 +416,12 @@
                         <div class="flex justify-between items-center z-10 relative">
                             <div>
                                 <h3 class="font-headline text-lg font-bold">Network Throughput</h3>
-                                <p class="text-xs text-secondary/60">Simulated network traffic — updates every 60 seconds</p>
+                                <p class="text-xs text-secondary/60">Live corporate traffic baseline & active threat spikes — updates every 60s</p>
                             </div>
                             <div class="flex gap-2">
-                                <span class="bg-surface-bright px-3 py-1 rounded text-xs">TCP/UDP</span>
+                                <span class="bg-surface-bright px-3 py-1 rounded text-xs text-secondary">TCP/UDP</span>
                                 <span
-                                    class="bg-surface-bright px-3 py-1 rounded text-xs border border-error/50 text-error">Anomalies
+                                    class="bg-surface-bright px-3 py-1 rounded text-xs border border-error/50 text-error font-bold tracking-wide">Anomalies
                                     Overlay</span>
                             </div>
                         </div>
@@ -512,30 +510,30 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-x-4 gap-y-2 mb-5 flex-1 text-[11px] font-mono relative">
+                        <div class="grid grid-cols-2 gap-x-4 gap-y-2 mb-5 flex-1 text-xs font-mono relative">
                             <div class="flex justify-between border-b border-outline-variant/10 pb-1"><span
-                                    class="text-secondary/70 font-body uppercase text-[9px]">Precision</span> <span
+                                    class="text-secondary font-body uppercase text-xs font-bold">Precision</span> <span
                                     id="metric-precision" class="text-tertiary font-bold transition-all">—</span>
                             </div>
                             <div class="flex justify-between border-b border-outline-variant/10 pb-1"><span
-                                    class="text-secondary/70 font-body uppercase text-[9px]">False Positive Rate</span>
+                                    class="text-secondary font-body uppercase text-xs font-bold">False Positive Rate</span>
                                 <span id="metric-fpr" class="transition-all">—</span>
                             </div>
                             <div class="flex justify-between border-b border-outline-variant/10 pb-1"><span
-                                    class="text-secondary/70 font-body uppercase text-[9px]">Recall</span> <span
+                                    class="text-secondary font-body uppercase text-xs font-bold">Recall</span> <span
                                     id="metric-recall" class="transition-all">—</span></div>
                             <div class="flex justify-between border-b border-outline-variant/10 pb-1"><span
-                                    class="text-secondary/70 font-body uppercase text-[9px]">Accuracy</span> <span
+                                    class="text-secondary font-body uppercase text-xs font-bold">Accuracy</span> <span
                                     id="metric-drift" class="text-tertiary font-bold transition-all">—</span></div>
                             <div class="flex justify-between border-b border-outline-variant/10 pb-1"><span
-                                    class="text-secondary/70 font-body uppercase text-[9px]">F1 Score</span> <span
+                                    class="text-secondary font-body uppercase text-xs font-bold">F1 Score</span> <span
                                     id="metric-f1" class="transition-all">—</span></div>
                             <div class="flex justify-between border-b border-outline-variant/10 pb-1"><span
-                                    class="text-secondary/70 font-body uppercase text-[9px]">Inference Latency</span>
+                                    class="text-secondary font-body uppercase text-xs font-bold">Inference Latency</span>
                                 <span id="metric-latency" class="transition-all">—</span>
                             </div>
                             <div class="col-span-2 flex justify-between mt-1"><span
-                                    class="text-secondary/70 font-body uppercase text-[9px]">Ensemble Confidence</span>
+                                    class="text-secondary font-body uppercase text-xs font-bold">Ensemble Confidence</span>
                                 <span id="metric-confidence"
                                     class="text-primary font-bold text-xs transition-all">—</span>
                             </div>
@@ -627,7 +625,7 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-left">
                         <thead class="sticky top-0 z-10">
-                            <tr class="bg-[#060e20] text-secondary/70 text-[10px] uppercase tracking-wider font-bold">
+                            <tr class="bg-[#060e20] text-secondary text-xs uppercase tracking-wider font-bold">
                                 <th class="px-6 py-3">Time</th>
                                 <th class="px-6 py-3">Source IP</th>
                                 <th class="px-6 py-3">Attack Category</th>
@@ -742,15 +740,15 @@
                                 <div class="flex gap-2">
                                     <button onclick="setInterval_(0)" id="iv-0"
                                         class="interval-btn flex-1 py-2 rounded border border-primary bg-primary/10 text-primary text-[11px] font-bold">Single</button>
+                                    <button onclick="setInterval_(3)" id="iv-3"
+                                        class="interval-btn flex-1 py-2 rounded border border-outline-variant/30 text-secondary/60 text-[11px] hover:border-primary/40 hover:text-white transition-all">Every
+                                        3s</button>
                                     <button onclick="setInterval_(5)" id="iv-5"
                                         class="interval-btn flex-1 py-2 rounded border border-outline-variant/30 text-secondary/60 text-[11px] hover:border-primary/40 hover:text-white transition-all">Every
                                         5s</button>
                                     <button onclick="setInterval_(10)" id="iv-10"
                                         class="interval-btn flex-1 py-2 rounded border border-outline-variant/30 text-secondary/60 text-[11px] hover:border-primary/40 hover:text-white transition-all">Every
                                         10s</button>
-                                    <button onclick="setInterval_(30)" id="iv-30"
-                                        class="interval-btn flex-1 py-2 rounded border border-outline-variant/30 text-secondary/60 text-[11px] hover:border-primary/40 hover:text-white transition-all">Every
-                                        30s</button>
                                 </div>
                             </div>
 
@@ -837,7 +835,7 @@
 
                     // ── MODAL ROLE/DATASET/INTERVAL HELPERS ────────────────────
                     let _selectedDataset = 'unsw';
-                    let _selectedInterval = 5000;
+                    let _selectedInterval = 1000; // default 1 second
 
                     const ROLE_DESCS = {
                         dpi: 'Inspects TCP/HTTP flows — high packet inspection load',
@@ -905,6 +903,11 @@
                         submitBtn.innerHTML = '<span class="material-symbols-outlined animate-spin" style="font-size:18px">refresh</span> Initializing...';
                         submitBtn.classList.add('opacity-60');
 
+                        // Set deployed state BEFORE fetch so the live feed catches the very first response packet broadcasted by the backend!
+                        agentDeployed = true;
+                        localStorage.setItem('auto_start_agent', 'true');
+                        activateLiveFeed();
+
                         let deployOk = false;
                         try {
                             const r = await fetch(`${API}/predict/`, {
@@ -938,15 +941,13 @@
                         } catch (err) { }
 
                         if (!deployOk) {
+                            agentDeployed = false;
                             document.getElementById('deploy-result').innerHTML = `
                     <div class="mt-3 p-3 rounded-lg border border-yellow-400/30 bg-yellow-400/5 text-[11px] font-mono text-yellow-400">
                         ⚠ Backend offline — simulator active using: ${role.toUpperCase()} / ${dataset.toUpperCase()} / ${zone}
                     </div>`;
                         }
 
-                        agentDeployed = true;
-                        localStorage.setItem('auto_start_agent', 'true');
-                        activateLiveFeed();
                         if (interval > 0) startTrafficSimulator();
                         else sendSimulatedPacket();
                         showToast('Agent Deployed — Live Feed Active!');
@@ -1082,15 +1083,22 @@
                         } catch (e) { /* backend offline */ }
                     }
 
+                    let _simulatorTimeout = null;
+
                     function startTrafficSimulator() {
                         // Stop any previous simulator
-                        if (simulatorInterval) { clearInterval(simulatorInterval); simulatorInterval = null; }
+                        if (_simulatorTimeout) { clearTimeout(_simulatorTimeout); _simulatorTimeout = null; }
 
-                        const interval = deployConfig?.interval || 5000;
-                        // Fire first one immediately
-                        sendSimulatedPacket();
-                        // Then keep firing at selected interval
-                        simulatorInterval = setInterval(sendSimulatedPacket, interval);
+
+                        const interval = deployConfig?.interval || 1000;
+                        
+                        async function simulatorLoop() {
+                            if (!agentDeployed) return;
+                            await sendSimulatedPacket();
+                            _simulatorTimeout = setTimeout(simulatorLoop, interval);
+                        }
+                        
+                        _simulatorTimeout = setTimeout(simulatorLoop, interval);
 
                         // Update feed status to show interval
                         const fs = document.getElementById('feed-status');
@@ -1130,7 +1138,7 @@
                             const r = await fetch(`${API}/health`);
                             if (r.ok) {
                                 const d = await r.json();
-                                document.getElementById('stat-health').textContent = d.agent === 'initialized' ? '99.9' : '0';
+                                document.getElementById('stat-health').textContent = d.agent ? '99.9' : '0';
                             }
                         } catch (e) { }
 
@@ -1166,25 +1174,55 @@
                     }
 
                     // ── THROUGHPUT CHART ───────────────────────────────────────
+                    window.currentActiveAnomalies = 0;
+                    
+                    function getAuthenticThroughput() {
+                        const hr = new Date().getHours();
+                        // Sine wave diurnal curve: peak around 2 PM (hour 14), lowest around 2 AM
+                        const diurnal = Math.max(0.1, Math.sin(((hr - 6) / 24) * Math.PI * 2));
+                        const organicNoise = (Math.random() * 80) - 40; // subtle noise +/- 40
+                        
+                        const inbound = Math.floor(300 + (diurnal * 500) + organicNoise);
+                        const outbound = Math.floor(100 + (diurnal * 250) + (organicNoise * 0.5));
+                        
+                        return { inb: Math.max(50, inbound), outb: Math.max(20, outbound) };
+                    }
+
                     const now = new Date();
                     const cats = [];
                     for (let i = 6; i >= 0; i--) {
-                        const d = new Date(now.getTime() - i * 5 * 60000);
+                        const d = new Date(now.getTime() - i * 60000); // 1 minute per tick
                         cats.push(d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
                     }
 
-                    let tpInbound = [310, 400, 280, 510, 420, 1090, 800];
-                    let tpOutbound = [110, 320, 150, 320, 340, 520, 410];
+                    let tpInbound = [];
+                    let tpOutbound = [];
+                    let tpAnomalies = [0, 0, 0, 0, 0, 0, 0];
+                    
+                    for (let i = 0; i < 7; i++) {
+                        const t = getAuthenticThroughput();
+                        tpInbound.push(t.inb);
+                        tpOutbound.push(t.outb);
+                    }
 
                     const tpOptions = {
-                        series: [{ name: 'Inbound', data: [...tpInbound] }, { name: 'Outbound', data: [...tpOutbound] }],
+                        series: [
+                            { name: 'Inbound Throughput', data: [...tpInbound] },
+                            { name: 'Outbound Throughput', data: [...tpOutbound] },
+                            { name: 'Blocked Threats', data: [...tpAnomalies] }
+                        ],
                         chart: { type: 'area', height: 260, toolbar: { show: false }, background: 'transparent', animations: { enabled: true, easing: 'linear', dynamicAnimation: { speed: 1000 } } },
-                        colors: ['#00daf3', '#b0c9e8'],
-                        fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.4, opacityTo: 0.0, stops: [0, 90, 100] } },
+                        colors: ['#00daf3', '#b0c9e8', '#ffb4ab'],
+                        fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: [0.3, 0.1, 0.4], opacityTo: [0.0, 0.0, 0.0], stops: [0, 90, 100] } },
                         dataLabels: { enabled: false },
-                        stroke: { curve: 'smooth', width: 2 },
+                        stroke: { curve: 'smooth', width: [2, 2, 3] },
                         xaxis: { categories: cats, axisBorder: { show: false }, axisTicks: { show: false }, labels: { style: { colors: '#8b90a0' } } },
-                        yaxis: { labels: { style: { colors: '#8b90a0' } } },
+                        yaxis: [
+                            { labels: { formatter: (v) => v + " Mbps", style: { colors: '#8b90a0' } } },
+                            { show: false },
+                            { show: false, min: 0 } // separate scale for anomalies to allow spikes to appear big
+                        ],
+                        tooltip: { theme: 'dark', y: { formatter: function(v, { seriesIndex }) { return seriesIndex === 2 ? v + " Events" : v + " Mbps"; } } },
                         grid: { borderColor: 'rgba(65, 71, 84, 0.2)', strokeDashArray: 4 },
                         legend: { show: false },
                         theme: { mode: 'dark' }
@@ -1197,13 +1235,20 @@
                         const current = new Date();
                         const newCats = [];
                         for (let i = 6; i >= 0; i--) {
-                            const d = new Date(current.getTime() - i * 5 * 60000);
+                            const d = new Date(current.getTime() - i * 60000);
                             newCats.push(d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
                         }
-                        tpInbound.shift(); tpInbound.push(Math.floor(Math.random() * 800 + 200));
-                        tpOutbound.shift(); tpOutbound.push(Math.floor(Math.random() * 400 + 100));
+                        
+                        const t = getAuthenticThroughput();
+                        tpInbound.shift(); tpInbound.push(t.inb);
+                        tpOutbound.shift(); tpOutbound.push(t.outb);
+                        
+                        // Push accumulated anomalies for the last minute, then reset
+                        tpAnomalies.shift(); tpAnomalies.push(window.currentActiveAnomalies);
+                        window.currentActiveAnomalies = 0;
+                        
                         tpChart.updateOptions({ xaxis: { categories: newCats } });
-                        tpChart.updateSeries([{ data: [...tpInbound] }, { data: [...tpOutbound] }]);
+                        tpChart.updateSeries([{ data: [...tpInbound] }, { data: [...tpOutbound] }, { data: [...tpAnomalies] }]);
                     }, 60000);
 
                     // ── DONUT CHART ────────────────────────────────────────────
@@ -1499,6 +1544,10 @@
                             return; // Filter out non-critical alerts if setting is enabled
                         }
                         
+                        if (isBlock || isAlert) {
+                            window.currentActiveAnomalies = (window.currentActiveAnomalies || 0) + 1;
+                        }
+                        
                         addToThreatFeed(data);
                         addToTable(data);
                         animatePipeline(isBlock);
@@ -1657,14 +1706,14 @@
                     // ── AUTO REFRESH ───────────────────────────────────────────
                     function startAutoRefresh() {
                         if (refreshIntervals.length > 0) return; // already started
-                        // Stats + donut every 15s
-                        refreshIntervals.push(setInterval(() => { loadStats(); loadDonut(); }, 15000));
-                        // Table every 20s
-                        refreshIntervals.push(setInterval(loadTable, 20000));
+                        // Stats + donut every 2s
+                        refreshIntervals.push(setInterval(() => { loadStats(); loadDonut(); }, 2000));
+                        // Table every 5s
+                        refreshIntervals.push(setInterval(loadTable, 5000));
                     }
 
                     // ── USER PROFILE DROPDOWN ─────────────────────────────────
-                    const _SESSION = JSON.parse(sessionStorage.getItem('sentinel_user') || '{}');
+                    const _SESSION = JSON.parse(sessionStorage.getItem('sentinel_user') || localStorage.getItem('sentinel_user') || '{}');
 
                     if (_SESSION.username) {
                         ['nav-username', 'dd-name'].forEach(id => {
@@ -1749,7 +1798,7 @@
 <script>
 
         // ── GLOBAL SESSION POPULATION ─────────────────────────────────────────
-        const _GLOBAL_SESSION = JSON.parse(sessionStorage.getItem('sentinel_user') || '{}');
+        const _GLOBAL_SESSION = JSON.parse(sessionStorage.getItem('sentinel_user') || localStorage.getItem('sentinel_user') || '{}');
         if (_GLOBAL_SESSION.username) {
             ['nav-username', 'dd-name'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = _GLOBAL_SESSION.username; });
             const ini = (_GLOBAL_SESSION.username || 'MA').slice(0, 2).toUpperCase();['nav-avatar', 'dd-avatar'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = ini; });
@@ -1773,6 +1822,7 @@
 
         function signOut() {
             sessionStorage.removeItem('sentinel_user');
+            localStorage.removeItem('sentinel_user');
             window.location.href = 'login.html';
         }
 

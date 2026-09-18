@@ -14,7 +14,9 @@ import time
 import sys
 from datetime import datetime
 
-BASE_URL = self.mongo_uri = os.getenv("MONGO_URI", "mongodb://localhost:27017")
+import os
+
+BASE_URL = os.getenv("BASE_URL", "http://127.0.0.1:8000")
 
 # ── Colors for terminal output ──
 GREEN  = "\033[92m"

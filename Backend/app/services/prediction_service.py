@@ -38,12 +38,41 @@ def predict_flow(raw_data: dict, request: Request) -> dict:
         raise RuntimeError("LongTermMemory not initialized")
 
     agent = request.app.state.agent
+    ltm = request.app.state.long_term_memory
     srcip = str(raw_data.get("srcip", "unknown"))
     dataset = str(raw_data.get("dataset", "unsw")).lower()
     
     # Handle dataset aliases
     if dataset == "cicids":
         dataset = "cic"
+        
+    # [Fast-Path] If IP is Force Isolated, drop traffic instantly without inference
+    if ltm and ltm.is_connected:
+        recent = ltm.get_history(srcip, limit=1)
+        if recent and recent[0].get("decision") == "ISOLATED":
+            reason = "Traffic dropped immediately. IP is currently on the Force Isolated blocklist."
+            ltm.log_decision(
+                srcip=srcip, model="rule_engine", prediction="Attack",
+                confidence=1.0, decision="ISOLATED", reason=reason,
+                raw_data=raw_data
+            )
+            return {
+                "srcip": srcip,
+                "dataset": dataset,
+                "selected_model": "rule_engine",
+                "prediction": "Attack",
+                "attack_category": str(raw_data.get("attack_cat", "Unknown")),
+                "confidence": 1.0,
+                "decision": "ISOLATED",
+                "reason": reason,
+                "latency_ms": round((time.time() - t_start) * 1000, 3),
+                "agent_reasoning": {
+                    "model_scores": {},
+                    "memory_context": "IP is isolated",
+                    "decision_reason": "Pre-execution block due to isolated status",
+                    "inference_ms": 0,
+                },
+            }
 
     feature_columns = ModelRegistry.get_feature_columns(dataset)
     preprocessor = ModelRegistry.get_pipeline(dataset)

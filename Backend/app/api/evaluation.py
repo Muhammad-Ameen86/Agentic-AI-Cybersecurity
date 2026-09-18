@@ -16,7 +16,7 @@ class SwitchModelRequest(BaseModel):
 
 
 @router.post("/switch-model")
-def switch_model(body: SwitchModelRequest, request: Request):
+async def switch_model(body: SwitchModelRequest, request: Request):
     """
     Hot-swap the LangChain LLM provider at runtime.
     Called when the user saves AI Core settings in the frontend.
@@ -50,11 +50,21 @@ def evaluation_summary(request: Request):
     Used by the dashboard for the bento stats grid.
     """
     ltm = request.app.state.long_term_memory
-    if ltm is None:
-        raise HTTPException(
-            status_code=503,
-            detail="Long-term memory unavailable — MongoDB not connected"
-        )
+    if ltm is None or not ltm.is_connected:
+        # Return empty stats instead of crashing or 503ing if Mongo is down
+        # This keeps the dashboard operational in offline mode
+        return {
+            "total_requests": 0,
+            "total_decisions": 0,
+            "unique_ips": 0,
+            "attack_block_rate": 0,
+            "block_rate": 0,
+            "avg_confidence": 0,
+            "decision_distribution": {},
+            "model_distribution": {},
+            "top_attack_types": [],
+            "offline_mode": True
+        }
     
     try:
         # Get all records to aggregate in-memory (small enough for now)
@@ -106,17 +116,107 @@ def evaluation_summary(request: Request):
 @router.get("/memory/active")
 def get_active_memory(request: Request):
     """
-    Returns the current short-term memory (IP summaries) from the LangChain agent.
-    Used by logs.html to display behavior analysis.
+    Returns the current active threats from MongoDB.
+    Reconstructs IP summaries across restarts.
     """
-    engine = getattr(request.app.state, "agent", None)
-    if engine is None:
-        raise HTTPException(status_code=503, detail="LangChain agent not initialized")
-    
-    return {
-        "status": "success",
-        "ip_summaries": engine.get_all_ip_summaries()
-    }
+    ltm = request.app.state.long_term_memory
+    if not ltm or not ltm.is_connected:
+        # Fallback to in-memory if DB is offline
+        engine = getattr(request.app.state, "agent", None)
+        if engine:
+            return {"status": "success", "ip_summaries": engine.get_all_ip_summaries()}
+        return {"status": "success", "ip_summaries": {}}
+
+    try:
+        records = list(ltm.collection.find({}, {"_id": 0}))
+    except Exception:
+        return {"status": "success", "ip_summaries": {}}
+
+    isolated_ips = set()
+    for r in records:
+        if r.get("decision") == "ISOLATED":
+            isolated_ips.add(r.get("srcip", "unknown"))
+
+    ip_map = {}
+    for r in records:
+        ip = r.get("srcip", "unknown")
+        # If an IP was force isolated, completely hide it from Network Nodes
+        if ip in isolated_ips:
+            continue
+            
+        dec = r.get("decision", "")
+        if ip not in ip_map:
+            ip_map[ip] = {
+                "requests": 0, "attacks": 0, "blocks": 0,
+                "alerts": 0, "monitors": 0, "allows": 0,
+                "confidence_sum": 0.0, "attack_types": set(),
+                "models_used": set(), "is_escalating": False,
+                "false_positives": 0, "first_seen": None,
+                "last_seen": None, "last_reason": "", "last_model": "",
+            }
+        s = ip_map[ip]
+        s["requests"] += 1
+
+        if dec == "BLOCK":
+            s["blocks"]   += 1
+        elif dec == "ALERT":
+            s["alerts"]   += 1
+        elif dec == "MONITOR":
+            s["monitors"] += 1
+        elif dec == "ALLOW":
+            s["allows"]   += 1
+
+        if r.get("prediction") == "Attack":
+            s["attacks"] += 1
+
+        s["confidence_sum"] += r.get("confidence", 0)
+
+        ts = r.get("timestamp")
+        if ts:
+            if not s["first_seen"] or ts < s["first_seen"]:
+                s["first_seen"] = ts
+            if not s["last_seen"] or ts > s["last_seen"]:
+                s["last_seen"] = ts
+
+        cat = r.get("raw_data", {}).get("attack_cat", "Unknown")
+        if cat and cat != "Unknown":
+            s["attack_types"].add(cat)
+
+        m = r.get("model", "")
+        if m:
+            s["models_used"].add(m)
+            s["last_model"] = m
+
+        s["last_reason"]   = r.get("reason", "")
+        s["is_escalating"] = s["attacks"] >= 2
+
+    def ts_fmt(t):
+        if not t:
+            return None
+        return t.isoformat() if hasattr(t, "isoformat") else str(t)
+
+    result = {}
+    for ip, s in ip_map.items():
+        total = max(s["requests"], 1)
+        result[ip] = {
+            "requests":        s["requests"],
+            "attacks":         s["attacks"],
+            "blocks":          s["blocks"],
+            "alerts":          s["alerts"],
+            "monitors":        s["monitors"],
+            "allows":          s["allows"],
+            "avg_confidence":  round(s["confidence_sum"] / total, 4),
+            "attack_types":    list(s["attack_types"]) or ["Unknown"],
+            "models_used":     list(s["models_used"]),
+            "last_model":      s["last_model"],
+            "is_escalating":   s["is_escalating"],
+            "false_positives": s["false_positives"],
+            "first_seen":      ts_fmt(s["first_seen"]),
+            "last_seen":       ts_fmt(s["last_seen"]),
+            "last_reason":     s["last_reason"],
+        }
+
+    return {"status": "success", "ip_summaries": result}
 
 
 @router.get("/decisions")
@@ -125,11 +225,13 @@ def get_decisions(request: Request, limit: int = 100):
     Retrieves the most recent decision logs from MongoDB.
     """
     ltm = request.app.state.long_term_memory
-    if ltm is None:
-        raise HTTPException(
-            status_code=503,
-            detail="Long-term memory unavailable — MongoDB not connected"
-        )
+    if ltm is None or not ltm.is_connected:
+        return {
+            "total": 0,
+            "count": 0,
+            "records": [],
+            "offline_mode": True
+        }
     
     try:
         records = list(ltm.collection.find().sort("timestamp", -1).limit(limit))
@@ -158,10 +260,10 @@ def purge_all_decisions(request: Request):
     Used by the settings dashboard to clear simulation history.
     """
     ltm = request.app.state.long_term_memory
-    if ltm is None:
+    if ltm is None or not ltm.is_connected:
         raise HTTPException(
             status_code=503,
-            detail="Long-term memory unavailable — MongoDB not connected"
+            detail="Cannot purge database — MongoDB not connected (offline mode)"
         )
     
     try:
@@ -185,10 +287,10 @@ def purge_decisions_by_age(request: Request, hours: float = Query(..., gt=0, des
     E.g. hours=3 removes everything older than 3 hours from MongoDB.
     """
     ltm = request.app.state.long_term_memory
-    if ltm is None:
+    if ltm is None or not ltm.is_connected:
         raise HTTPException(
             status_code=503,
-            detail="Long-term memory unavailable — MongoDB not connected"
+            detail="Cannot apply retention policy — MongoDB not connected (offline mode)"
         )
     
     try:
@@ -208,47 +310,57 @@ def purge_decisions_by_age(request: Request, hours: float = Query(..., gt=0, des
 
 
 @router.get("/models/available")
-def get_available_models():
+async def get_available_models():
     """
     Returns the list of available LLM models configured in the .env file.
     ORDER: 1. Claude, 2. Gemini, 3. Groq
     """
     models = []
 
-    # 1. OpenRouter (Claude 3.7 Sonnet)
-    if os.getenv("OPENROUTER_API_KEY"):
-        or_model = os.getenv("OPENROUTER_LLM_MODEL", "anthropic/claude-3.7-sonnet")
-        models.append({
-            "id": "openrouter",
-            "provider": "Anthropic — Claude 3.7",
-            "model": "Claude 3.7 Sonnet",
-            "display_name": "Claude 3.7 Sonnet",
-            "description": "The gold standard for autonomous logic and policy execution.",
-            "env_key": "OPENROUTER_API_KEY"
-        })
+    # 1. Rule-Based Threshold System
+    models.append({
+        "id": "threshold",
+        "provider": "Static Fallback",
+        "model": "Rule-Based Thresholds",
+        "display_name": "Threshold System",
+        "description": "Deterministic rule-based engine using confidence scores. No LLM dependency.",
+        "env_key": "always_available"
+    })
 
-    # 2. Google Gemini (Gemini 3 Pro)
+    # 2. Google Gemini
     if os.getenv("GEMINI_API_KEY"):
-        gemini_model = os.getenv("GEMINI_LLM_MODEL", "models/gemini-3-pro-preview")
+        gemini_model = os.getenv("GEMINI_LLM_MODEL", "gemini-3.6-flash")
         models.append({
             "id": "google",
-            "provider": "Google — Gemini 3",
-            "model": "Gemini 3 Pro (Preview)",
-            "display_name": "Gemini 3 Pro",
+            "provider": "Google",
+            "model": gemini_model,
+            "display_name": "Google Gemini",
             "description": "Advanced multi-modal reasoning and deep PCAP analysis.",
             "env_key": "GEMINI_API_KEY"
         })
 
-    # 3. Groq (Llama 4 Scout)
+    # 3. Groq (Llama)
     if os.getenv("GROQ_API_KEY"):
-        groq_model = os.getenv("GROQ_LLM_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct")
+        groq_model = os.getenv("GROQ_LLM_MODEL", "llama-3.1-8b-instant")
         models.append({
             "id": "groq",
-            "provider": "Groq — Ultra Fast",
-            "model": "Llama 4 Scout (17B)",
-            "display_name": "Llama 4 Scout (17B)",
-            "description": "Next-gen inference, optimized for real-time security routing.",
+            "provider": "Groq",
+            "model": groq_model,
+            "display_name": "Groq Llama",
+            "description": "Ultra-fast inference using Llama architecture.",
             "env_key": "GROQ_API_KEY"
+        })
+
+    # 4. OpenRouter (Claude/Llama)
+    if os.getenv("OPENROUTER_API_KEY"):
+        openrouter_model = os.getenv("OPENROUTER_LLM_MODEL", "anthropic/claude-3.5-sonnet")
+        models.append({
+            "id": "openrouter",
+            "provider": "OpenRouter",
+            "model": openrouter_model,
+            "display_name": "OpenRouter",
+            "description": "Flexible multi-provider routing (Claude, Llama, etc.).",
+            "env_key": "OPENROUTER_API_KEY"
         })
 
     # Active provider from runtime config
@@ -266,3 +378,31 @@ def get_available_models():
         "active_model":    active_model,
         "models":          models
     }
+
+@router.post("/feedback/false-positive/{srcip:path}")
+def false_positive(srcip: str, request: Request):
+    """
+    Marks an IP as a false positive.
+    Changes all DB records for this IP to ALLOW to remove it from Active Threats.
+    """
+    ltm = request.app.state.long_term_memory
+    if ltm and ltm.is_connected:
+        ltm.collection.update_many(
+            {"srcip": srcip},
+            {"$set": {"decision": "ALLOW", "prediction": "Normal", "reason": "Marked as Safe by User"}}
+        )
+    return {"message": f"False positive recorded for {srcip}"}
+
+@router.post("/feedback/isolate/{srcip:path}")
+def isolate_ip(srcip: str, request: Request):
+    """
+    Force isolates an IP.
+    Changes its DB records to ISOLATED to remove it from Network Nodes.
+    """
+    ltm = request.app.state.long_term_memory
+    if ltm and ltm.is_connected:
+        ltm.collection.update_many(
+            {"srcip": srcip},
+            {"$set": {"decision": "ISOLATED", "reason": "Force Isolated by User"}}
+        )
+    return {"message": f"IP {srcip} has been isolated"}

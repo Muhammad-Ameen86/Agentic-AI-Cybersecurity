@@ -69,7 +69,7 @@
     </script>
     <style>
         body { background: #080f1e; color: #dae2fd; font-family: 'Inter', sans-serif; }
-        .glass-panel { background: rgba(13,22,40,0.85); backdrop-filter: blur(20px); border: 1px solid rgba(65,71,84,0.3); }
+        .glass-panel { background: rgba(13,22,40,0.85); backdrop-filter: blur(20px); border: 1px solid rgba(65,71,84,0.8); }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #0d1628; }
         ::-webkit-scrollbar-thumb { background: #41475480; border-radius: 3px; }
@@ -122,19 +122,19 @@
     <div class="px-6 py-4 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-screen-2xl mx-auto">
         <div class="glass-panel rounded-xl p-4 flex items-center gap-3">
             <span class="material-symbols-outlined text-primary text-2xl">hub</span>
-            <div><p class="text-[10px] uppercase text-secondary/60 font-bold tracking-widest">Total Events</p><p id="stat-total" class="text-2xl font-bold font-mono text-primary">—</p></div>
+            <div><p class="text-xs uppercase text-secondary font-bold tracking-widest">Total Events</p><p id="stat-total" class="text-2xl font-bold font-mono text-primary">—</p></div>
         </div>
         <div class="glass-panel rounded-xl p-4 flex items-center gap-3">
             <span class="material-symbols-outlined text-error text-2xl">block</span>
-            <div><p class="text-[10px] uppercase text-secondary/60 font-bold tracking-widest">Blocked</p><p id="stat-block" class="text-2xl font-bold font-mono text-error">—</p></div>
+            <div><p class="text-xs uppercase text-secondary font-bold tracking-widest">Blocked</p><p id="stat-block" class="text-2xl font-bold font-mono text-error">—</p></div>
         </div>
         <div class="glass-panel rounded-xl p-4 flex items-center gap-3">
             <span class="material-symbols-outlined text-primary text-2xl">monitor_heart</span>
-            <div><p class="text-[10px] uppercase text-secondary/60 font-bold tracking-widest">Monitored</p><p id="stat-monitor" class="text-2xl font-bold font-mono text-primary">—</p></div>
+            <div><p class="text-xs uppercase text-secondary font-bold tracking-widest">Monitored</p><p id="stat-monitor" class="text-2xl font-bold font-mono text-primary">—</p></div>
         </div>
         <div class="glass-panel rounded-xl p-4 flex items-center gap-3">
             <span class="material-symbols-outlined text-tertiary text-2xl">check_circle</span>
-            <div><p class="text-[10px] uppercase text-secondary/60 font-bold tracking-widest">Allowed</p><p id="stat-allow" class="text-2xl font-bold font-mono text-tertiary">—</p></div>
+            <div><p class="text-xs uppercase text-secondary font-bold tracking-widest">Allowed</p><p id="stat-allow" class="text-2xl font-bold font-mono text-tertiary">—</p></div>
         </div>
     </div>
 
@@ -184,7 +184,7 @@
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm">
                     <thead class="sticky top-0 z-10">
-                        <tr class="bg-[#060e20] text-secondary/70 text-[10px] uppercase tracking-wider font-bold">
+                        <tr class="bg-[#060e20] text-secondary text-xs uppercase tracking-wider font-bold">
                             <th class="px-5 py-3">#</th>
                             <th class="px-5 py-3 cursor-pointer hover:text-primary" onclick="sortTable('time')">Time ▕</th>
                             <th class="px-5 py-3">Source IP</th>

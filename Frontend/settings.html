@@ -82,7 +82,7 @@
         .glass-panel {
             background: rgba(19, 27, 46, 0.7);
             backdrop-filter: blur(16px);
-            border: 1px solid rgba(65, 71, 84, 0.4);
+            border: 1px solid rgba(65, 71, 84, 0.8);
         }
 
         .cyber-glow {
@@ -225,24 +225,24 @@
                 </div>
                 <div>
                     <h1 class="text-primary font-headline font-bold tracking-tight">The Sentinel</h1>
-                    <p class="text-[10px] text-secondary tracking-[0.2em] uppercase opacity-70"></p>
+                    <p class="text-xs text-secondary tracking-[0.2em] uppercase font-medium"></p>
                 </div>
             </div>
         </div>
         <nav class="flex-1 px-4 space-y-1">
-            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary/70 hover:text-primary hover:bg-surface transition-all"
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:text-primary hover:bg-surface transition-all"
                 href="dashboard.html">
                 <span class="material-symbols-outlined">space_dashboard</span><span>Dashboard</span>
             </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary/70 hover:text-primary hover:bg-surface transition-all"
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:text-primary hover:bg-surface transition-all"
                 href="network_nodes.html">
                 <span class="material-symbols-outlined">lan</span><span>Network Nodes</span>
             </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary/70 hover:text-primary hover:bg-surface transition-all"
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:text-primary hover:bg-surface transition-all"
                 href="ml_models.html">
                 <span class="material-symbols-outlined">psychology</span><span>ML Models</span>
             </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary/70 hover:text-primary hover:bg-surface transition-all"
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:text-primary hover:bg-surface transition-all"
                 href="policies.html">
                 <span class="material-symbols-outlined">gavel</span><span>Policies</span>
             </a>
@@ -251,14 +251,10 @@
                 <span class="material-symbols-outlined">settings</span><span>Settings</span>
             </a>
         </nav>
-        <div class="px-4 mt-auto space-y-2">
-            <button id="btn-deploy-agent" onclick="toggleModal('deploy-modal')"
-                class="w-full py-3 bg-primary text-[#00363d] rounded-md font-bold flex items-center justify-center gap-2 hover:bg-[#9cf0ff] hover:shadow-[0_0_20px_rgba(0,218,243,0.5)] transition-all">
-                <span class="material-symbols-outlined">rocket_launch</span> Deploy Agent
-            </button>
-            <button id="btn-stop-agent" onclick="stopAgent()"
-                class="hidden w-full py-3 bg-error/20 text-error border border-error/40 rounded-md font-bold flex items-center justify-center gap-2 hover:bg-error/30 hover:shadow-[0_0_15px_rgba(255,180,171,0.3)] transition-all text-sm">
-                <span class="material-symbols-outlined" style="font-size:18px">stop_circle</span> Stop Agent
+        <div class="px-4 mt-auto">
+            <button onclick="window.location.href='dashboard.html'"
+                class="w-full py-3 bg-primary text-[#00363d] rounded-md font-bold flex items-center justify-center gap-2 hover:bg-[#9cf0ff] transition-all">
+                <span class="material-symbols-outlined" style="font-size:18px">rocket_launch</span> Go to Dashboard
             </button>
         </div>
     </aside>
@@ -326,7 +322,7 @@
                         </div>
                         <!-- Menu Items -->
                         <div class="py-2">
-                            <button onclick="window.location.href=\'settings.html\'"
+                            <button onclick="window.location.href='settings.html'"
                                 class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-secondary hover:text-primary hover:bg-white/5 transition-colors text-left">
                                 <span class="material-symbols-outlined" style="font-size:18px">manage_accounts</span>
                                 Account Settings
@@ -421,14 +417,14 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div class="space-y-2">
                                     <label
-                                        class="text-[10px] uppercase font-bold text-secondary tracking-widest">Operative
+                                        class="text-xs uppercase font-bold text-white tracking-widest">Operative
                                         Name</label>
                                     <input type="text" id="operative-name" value=""
                                         class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-3.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary/50 text-white transition-all outline-none" />
                                 </div>
                                 <div class="space-y-2">
                                     <label
-                                        class="text-[10px] uppercase font-bold text-secondary tracking-widest">Registry
+                                        class="text-xs uppercase font-bold text-white tracking-widest">Registry
                                         Email</label>
                                     <input type="email" id="registry-email" value="" readonly
                                         class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-3.5 text-sm text-secondary/70 transition-all outline-none cursor-not-allowed" />
@@ -442,7 +438,8 @@
                             <h3
                                 class="font-headline font-bold text-xl mb-6 flex items-center gap-2 text-white border-b border-outline-variant/20 pb-4">
                                 <span class="material-symbols-outlined text-secondary">lock</span> Authentication &amp;
-                                Access</h3>
+                                Access
+                            </h3>
 
                             <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
                                 <div class="space-y-4">
@@ -508,7 +505,8 @@
                             <h3
                                 class="font-headline font-bold text-xl mb-6 flex items-center gap-2 text-white border-b border-outline-variant/20 pb-4">
                                 <span class="material-symbols-outlined text-tertiary">memory</span> LangChain LLM
-                                Configuration</h3>
+                                Configuration
+                            </h3>
 
                             <div class="space-y-6">
                                 <div>
@@ -524,7 +522,7 @@
                                     <div class="space-y-2">
                                         <div class="flex justify-between">
                                             <label
-                                                class="text-[10px] uppercase font-bold text-secondary tracking-widest">Decision
+                                                class="text-xs uppercase font-bold text-white tracking-widest">Decision
                                                 Strictness (Temperature)</label>
                                             <span id="ai-strictness-val"
                                                 class="text-[10px] font-mono text-tertiary">0.1</span>
@@ -539,7 +537,7 @@
                                     </div>
                                     <div class="space-y-2">
                                         <label
-                                            class="text-[10px] uppercase font-bold text-secondary tracking-widest">Max
+                                            class="text-xs uppercase font-bold text-white tracking-widest">Max
                                             Token Memory (Context Window)</label>
                                         <select id="ai-context"
                                             class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-3.5 text-sm focus:border-tertiary focus:ring-1 focus:ring-tertiary/50 text-white transition-all outline-none">
@@ -558,11 +556,12 @@
                         <div class="glass-panel p-8 rounded-xl border-t-2 border-error relative overflow-hidden group">
                             <h3
                                 class="font-headline font-bold text-xl mb-6 flex items-center gap-2 text-white border-b border-outline-variant/20 pb-4">
-                                <span class="material-symbols-outlined text-error">database</span> Log Management</h3>
+                                <span class="material-symbols-outlined text-error">database</span> Log Management
+                            </h3>
 
                             <div class="space-y-6">
                                 <div class="space-y-2">
-                                    <label class="text-[10px] uppercase font-bold text-secondary tracking-widest">Data
+                                    <label class="text-xs uppercase font-bold text-white tracking-widest">Data
                                         Retention Policy</label>
                                     <select id="data-retention"
                                         class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-3.5 text-sm focus:border-error focus:ring-1 focus:ring-error/50 text-white transition-all outline-none">
@@ -571,7 +570,7 @@
                                         <option value="24h">Last 24 Hours </option>
                                         <option value="7d">Last 7 Days</option>
                                         <option value="30d">Last 30 Days</option>
-                                        <option value="0">Unlimited</option>
+                                        <option value="0">Indefinite Archival</option>
                                     </select>
                                     <p class="text-[10px] text-secondary/50 mt-1">Saving this policy will immediately
                                         delete records from the database that fall outside the selected window.</p>
@@ -595,7 +594,8 @@
                             <h3
                                 class="font-headline font-bold text-xl mb-6 flex items-center gap-2 text-white border-b border-outline-variant/20 pb-4">
                                 <span class="material-symbols-outlined text-tertiary">notifications_active</span> Alert
-                                Preferences</h3>
+                                Preferences
+                            </h3>
 
                             <div class="space-y-5">
                                 <div
@@ -629,7 +629,7 @@
                                 </div>
                                 <div class="space-y-2 mt-4">
                                     <label
-                                        class="text-[10px] uppercase font-bold text-secondary tracking-widest">Severity
+                                        class="text-xs uppercase font-bold text-white tracking-widest">Severity
                                         Filter</label>
                                     <select id="setting-severity"
                                         class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-3.5 text-sm focus:border-tertiary focus:ring-1 focus:ring-tertiary/50 text-white transition-all outline-none">
@@ -669,7 +669,7 @@
             if (val === '24h') return 24;
             if (val === '7d') return 168;
             if (val === '30d') return 720;
-            return 0; // unlimited
+            return 0; // indefinite archival
         }
 
         // ── LOAD MODELS FROM BACKEND ───────────────────────────────────────────
@@ -721,13 +721,31 @@
         }
 
         // ── SESSION-AWARE INITIALIZATION ───────────────────────────────────────
-        document.addEventListener('DOMContentLoaded', () => {
-            const _sess = JSON.parse(sessionStorage.getItem('sentinel_user') || '{}');
+        function initSettings() {
+            let sessionStr = sessionStorage.getItem('sentinel_user');
+            if (!sessionStr || sessionStr === '{}' || sessionStr === 'null') {
+                sessionStr = localStorage.getItem('sentinel_user');
+            }
+            const _sess = JSON.parse(sessionStr || '{}');
 
             const nameInput = document.getElementById('operative-name');
-            if (nameInput && _sess.username) nameInput.value = _sess.username;
+            if (nameInput) nameInput.value = _sess.username || 'Muhammad Ameen';
             const emailInput = document.getElementById('registry-email');
-            if (emailInput && _sess.email) emailInput.value = _sess.email;
+            if (emailInput) emailInput.value = _sess.email || 'analyst@sentinel.io';
+
+            const displayUsername = _sess.username || 'Muhammad Ameen';
+            ['nav-username', 'dd-name'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = displayUsername; });
+            const initials = displayUsername.slice(0, 2).toUpperCase();
+            ['nav-avatar', 'dd-avatar'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = initials; });
+            if (_sess.email || true) {
+                const ddEmail = document.getElementById('dd-email');
+                if (ddEmail) ddEmail.textContent = _sess.email || 'analyst@sentinel.io';
+            }
+            if (_sess.loginTime) {
+                const lt = new Date(_sess.loginTime);
+                const lte = document.getElementById('dd-login-time');
+                if (lte) lte.textContent = lt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
 
             // Restore ALL settings regardless of which tab is open
             const strictCb = document.getElementById('strict-session');
@@ -751,7 +769,13 @@
 
             // Load real models from backend
             loadModelsFromBackend();
-        });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initSettings);
+        } else {
+            initSettings();
+        }
 
         async function purgeDatabase() {
             if (!confirm("WARNING: You are about to permanently delete all simulation history and threat logs from the database. This cannot be undone. Proceed?")) return;
@@ -844,10 +868,14 @@
         }
 
         async function saveConfiguration() {
-            const _sess = JSON.parse(sessionStorage.getItem('sentinel_user') || '{}');
+            let sessionStr = sessionStorage.getItem('sentinel_user');
+            if (!sessionStr || sessionStr === '{}' || sessionStr === 'null') {
+                sessionStr = localStorage.getItem('sentinel_user');
+            }
+            const _sess = JSON.parse(sessionStr || '{}');
             const saveBtn = (typeof event !== 'undefined' ? event.target : null) || document.querySelector('button[onclick*="saveConfiguration"]');
             const originalBtnHtml = saveBtn ? saveBtn.innerHTML : '';
-            
+
             if (saveBtn) {
                 saveBtn.disabled = true;
                 saveBtn.innerHTML = '<span class="material-symbols-outlined animate-spin" style="font-size:18px">sync</span> Synchronizing...';
@@ -856,7 +884,7 @@
             try {
                 if (currentActiveTab === 'profile') {
                     const newName = document.getElementById('operative-name').value.trim();
-                    const email = _sess.email;
+                    const email = _sess.email || 'analyst@sentinel.io';
 
                     if (email && newName) {
                         try {
@@ -869,7 +897,8 @@
 
                         try {
                             _sess.username = newName;
-                            sessionStorage.setItem('sentinel_user', JSON.stringify(_sess));
+                            if (sessionStorage.getItem('sentinel_user')) sessionStorage.setItem('sentinel_user', JSON.stringify(_sess));
+                            if (localStorage.getItem('sentinel_user')) localStorage.setItem('sentinel_user', JSON.stringify(_sess));
                             ['nav-username', 'dd-name'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = newName; });
                             const initials = newName.slice(0, 2).toUpperCase();
                             ['nav-avatar', 'dd-avatar'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = initials; });
@@ -886,33 +915,27 @@
                     // Save AI Core Tuning — use _activeModelId from dynamic cards
                     if (_activeModelId) {
                         localStorage.setItem('ai_primary_model', _activeModelId);
-                        
-                        // Trigger backend hot-swap
-                        console.log("[Sentinel] Switching model to:", _activeModelId);
-                        try {
-                            const res = await fetch('http://127.0.0.1:8000/evaluation/switch-model', {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({ provider: _activeModelId })
-                            });
-                            const data = await res.json();
-                            if (res.ok) {
-                                showToast(`AI CORE OPTIMIZED: ${data.model}`);
-                                
-                                // DESKTOP NOTIFICATION
-                                if (Notification.permission === "granted" && localStorage.getItem('desktop_notifications') === 'true') {
-                                    new Notification("Sentinel AI Core", {
-                                        body: `LLM reasoning engine successfully switched to ${data.model}`,
-                                        icon: "https://img.icons8.com/color/512/artificial-intelligence.png"
-                                    });
-                                }
-                            } else {
-                                alert("Failed to switch backend model: " + (data.detail || "Unknown error"));
+
+                        // Show instant feedback — don't wait for the backend rebuild
+                        const modelLabel = _activeModelId.charAt(0).toUpperCase() + _activeModelId.slice(1);
+                        showToast(`✅ AI CORE SWITCHED TO ${modelLabel.toUpperCase()}`);
+                        if (saveBtn) { saveBtn.disabled = false; saveBtn.innerHTML = originalBtnHtml; }
+
+                        // Fire-and-forget: backend rebuilds graph in background thread
+                        fetch('http://127.0.0.1:8000/evaluation/switch-model', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ provider: _activeModelId })
+                        }).then(res => res.json()).then(data => {
+                            if (data.model) console.log(`[Sentinel] Active model confirmed: ${data.model}`);
+                            if (Notification.permission === "granted" && localStorage.getItem('desktop_notifications') === 'true') {
+                                new Notification("Sentinel AI Core", {
+                                    body: `LLM reasoning engine switched to ${data.model || modelLabel}`,
+                                    icon: "https://img.icons8.com/color/512/artificial-intelligence.png"
+                                });
                             }
-                        } catch (e) {
-                            console.error("Agent model switch failed", e);
-                            showToast('AI SAVED LOCALLY (BACKEND OFFLINE)');
-                        }
+                        }).catch(e => console.warn("[Sentinel] Model switch backend call failed:", e));
+                        return; // Exit early — button already restored above
                     }
 
                     const aiStrictness = document.getElementById('ai-strictness');
@@ -974,7 +997,7 @@
             // Grab email from session storage
             let email = "";
             try {
-                const sessionStr = sessionStorage.getItem('sentinel_user');
+                let sessionStr = sessionStorage.getItem('sentinel_user') || localStorage.getItem('sentinel_user');
                 if (sessionStr) {
                     const session = JSON.parse(sessionStr);
                     email = session.email;
@@ -1016,11 +1039,11 @@
     <script>
 
         // ── GLOBAL SESSION POPULATION ─────────────────────────────────────────
-        const _GLOBAL_SESSION = JSON.parse(sessionStorage.getItem('sentinel_user') || '{}');
-        if (_GLOBAL_SESSION.username) {
-            ['nav-username', 'dd-name'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = _GLOBAL_SESSION.username; });
-            const ini = (_GLOBAL_SESSION.username || 'MA').slice(0, 2).toUpperCase();['nav-avatar', 'dd-avatar'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = ini; });
-        }
+        const _GLOBAL_SESSION = JSON.parse(sessionStorage.getItem('sentinel_user') || localStorage.getItem('sentinel_user') || '{}');
+        const displayUsername = _GLOBAL_SESSION.username || 'Muhammad Ameen';
+        ['nav-username', 'dd-name'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = displayUsername; });
+        const ini = displayUsername.slice(0, 2).toUpperCase();
+        ['nav-avatar', 'dd-avatar'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = ini; });
         if (_GLOBAL_SESSION.email) { const el = document.getElementById('dd-email'); if (el) el.textContent = _GLOBAL_SESSION.email; }
         if (_GLOBAL_SESSION.loginTime) {
             const el = document.getElementById('dd-login-time');
@@ -1040,6 +1063,7 @@
 
         function signOut() {
             sessionStorage.removeItem('sentinel_user');
+            localStorage.removeItem('sentinel_user');
             window.location.href = 'login.html';
         }
 

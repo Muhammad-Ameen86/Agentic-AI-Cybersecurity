@@ -17,54 +17,54 @@
       darkMode: "class", theme: {
         extend: {
           colors: {
-              "on-primary-container": "#002f35",
-              "outline-variant": "#414754",
-              "on-secondary": "#19324b",
-              "secondary": "#b0c9e8",
-              "on-secondary-fixed": "#011d35",
-              "surface-container-high": "#222a3d",
-              "secondary-fixed-dim": "#b0c9e8",
-              "surface-dim": "#0b1326",
-              "surface-container-highest": "#2d3449",
-              "surface-container-lowest": "#060e20",
-              "outline": "#8b90a0",
-              "primary-fixed": "#9cf0ff",
-              "on-tertiary-container": "#00311d",
-              "surface-container": "#171f33",
-              "primary-container": "#009fb2",
-              "secondary-fixed": "#d1e4ff",
-              "on-primary-fixed-variant": "#004f58",
-              "surface-tint": "#00daf3",
-              "tertiary-fixed": "#4dffb2",
-              "background": "#0b1326",
-              "secondary-container": "#314863",
-              "inverse-primary": "#006875",
-              "tertiary-container": "#00a56d",
-              "tertiary": "#00e297",
-              "primary-fixed-dim": "#00daf3",
-              "on-primary": "#00363d",
-              "inverse-on-surface": "#283044",
-              "tertiary-fixed-dim": "#00e297",
-              "on-error-container": "#ffdad6",
-              "on-error": "#690005",
-              "surface-container-low": "#131b2e",
-              "on-secondary-container": "#9fb7d6",
-              "surface-bright": "#31394d",
-              "on-primary-fixed": "#001f24",
-              "on-tertiary-fixed-variant": "#005234",
-              "surface": "#0b1326",
-              "on-surface": "#dae2fd",
-              "on-tertiary-fixed": "#002112",
-              "error": "#ffb4ab",
-              "primary": "#00daf3",
-              "error-container": "#93000a",
-              "on-tertiary": "#003822",
-              "surface-variant": "#2d3449",
-              "on-surface-variant": "#c1c6d7",
-              "on-secondary-fixed-variant": "#314863",
-              "on-background": "#dae2fd",
-              "inverse-surface": "#dae2fd"
-            }, fontFamily: { headline: ["Space Grotesk"], body: ["Inter"] }
+            "on-primary-container": "#002f35",
+            "outline-variant": "#414754",
+            "on-secondary": "#19324b",
+            "secondary": "#b0c9e8",
+            "on-secondary-fixed": "#011d35",
+            "surface-container-high": "#222a3d",
+            "secondary-fixed-dim": "#b0c9e8",
+            "surface-dim": "#0b1326",
+            "surface-container-highest": "#2d3449",
+            "surface-container-lowest": "#060e20",
+            "outline": "#8b90a0",
+            "primary-fixed": "#9cf0ff",
+            "on-tertiary-container": "#00311d",
+            "surface-container": "#171f33",
+            "primary-container": "#009fb2",
+            "secondary-fixed": "#d1e4ff",
+            "on-primary-fixed-variant": "#004f58",
+            "surface-tint": "#00daf3",
+            "tertiary-fixed": "#4dffb2",
+            "background": "#0b1326",
+            "secondary-container": "#314863",
+            "inverse-primary": "#006875",
+            "tertiary-container": "#00a56d",
+            "tertiary": "#00e297",
+            "primary-fixed-dim": "#00daf3",
+            "on-primary": "#00363d",
+            "inverse-on-surface": "#283044",
+            "tertiary-fixed-dim": "#00e297",
+            "on-error-container": "#ffdad6",
+            "on-error": "#690005",
+            "surface-container-low": "#131b2e",
+            "on-secondary-container": "#9fb7d6",
+            "surface-bright": "#31394d",
+            "on-primary-fixed": "#001f24",
+            "on-tertiary-fixed-variant": "#005234",
+            "surface": "#0b1326",
+            "on-surface": "#dae2fd",
+            "on-tertiary-fixed": "#002112",
+            "error": "#ffb4ab",
+            "primary": "#00daf3",
+            "error-container": "#93000a",
+            "on-tertiary": "#003822",
+            "surface-variant": "#2d3449",
+            "on-surface-variant": "#c1c6d7",
+            "on-secondary-fixed-variant": "#314863",
+            "on-background": "#dae2fd",
+            "inverse-surface": "#dae2fd"
+          }, fontFamily: { headline: ["Space Grotesk"], body: ["Inter"] }
         }
       }
     }
@@ -120,7 +120,7 @@
     }
   </style>
 
-    
+
 
 </head>
 
@@ -128,20 +128,23 @@
 
   <header class="w-full flex justify-between items-center px-6 py-5 absolute top-0 z-50">
     <div class="flex items-center gap-4">
-      <a href="screen.html" class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant/30 flex items-center justify-center text-secondary hover:text-white hover:bg-surface-bright hover:border-primary transition-all group shadow-lg" title="Back to Landing">
-        <span class="material-symbols-outlined text-[20px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+      <a href="screen.html"
+        class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant/30 flex items-center justify-center text-secondary hover:text-white hover:bg-surface-bright hover:border-primary transition-all group shadow-lg"
+        title="Back to Landing">
+        <span
+          class="material-symbols-outlined text-[20px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
       </a>
       <div class="flex items-center gap-2">
         <span class="material-symbols-outlined msf text-primary">shield</span>
-      <span class="text-primary font-headline text-xl font-bold uppercase tracking-widest select-none">The
-        Sentinel</span>
-    </div>
-    <div class="flex gap-4 items-center">
-      <span class="text-[10px] font-mono text-secondary/50 uppercase tracking-widest" id="backend-indicator">Checking
-        backend...</span>
-      <span
-        class="material-symbols-outlined text-secondary/70 hover:text-primary cursor-pointer transition-colors">help_outline</span>
-    </div>
+        <span class="text-primary font-headline text-xl font-bold uppercase tracking-widest select-none">The
+          Sentinel</span>
+      </div>
+      <div class="flex gap-4 items-center">
+        <span class="text-[10px] font-mono text-secondary/50 uppercase tracking-widest" id="backend-indicator">Checking
+          backend...</span>
+        <span
+          class="material-symbols-outlined text-secondary/70 hover:text-primary cursor-pointer transition-colors">help_outline</span>
+      </div>
   </header>
 
   <main class="flex-grow flex items-center justify-center px-4 py-20 relative overflow-hidden">
@@ -177,7 +180,8 @@
         <!-- EMAIL -->
         <div class="space-y-1.5">
           <label
-            class="block text-[0.6875rem] font-medium uppercase tracking-widest text-on-surface-variant/80 ml-1">Email Address</label>
+            class="block text-[0.6875rem] font-medium uppercase tracking-widest text-on-surface-variant/80 ml-1">Email
+            Address</label>
           <div class="relative group" id="field-email">
             <span
               class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px] group-focus-within:text-primary transition-colors">alternate_email</span>
@@ -217,7 +221,8 @@
           <input
             class="w-4 h-4 rounded border-outline-variant/30 bg-surface-container-low text-primary focus:ring-primary"
             id="remember" type="checkbox" />
-            <label class="text-xs text-on-surface-variant cursor-pointer select-none" for="remember">Keep me signed in</label>
+          <label class="text-xs text-on-surface-variant cursor-pointer select-none" for="remember">Keep me signed
+            in</label>
         </div>
 
         <!-- SUBMIT -->
@@ -413,12 +418,19 @@
         if (r.ok) {
           const d = await r.json();
           // Store session for dashboard
-          sessionStorage.setItem('sentinel_user', JSON.stringify({
+          const sessionObj = {
             email: d.email || email,
             username: d.username || email.split('@')[0],
             token: d.token || '',
             loginTime: new Date().toISOString()
-          }));
+          };
+
+          if (document.getElementById('remember').checked) {
+            localStorage.setItem('sentinel_user', JSON.stringify(sessionObj));
+          } else {
+            sessionStorage.setItem('sentinel_user', JSON.stringify(sessionObj));
+          }
+
           window.location.href = 'dashboard.html';
           return;
         }
@@ -438,12 +450,17 @@
           if (!health.ok) throw new Error();
         } catch {
           // Backend is offline — proceed in demo mode
-          sessionStorage.setItem('sentinel_user', JSON.stringify({
+          const demoObj = {
             email,
             username: email.split('@')[0],
             token: 'demo',
             loginTime: new Date().toISOString()
-          }));
+          };
+          if (document.getElementById('remember').checked) {
+            localStorage.setItem('sentinel_user', JSON.stringify(demoObj));
+          } else {
+            sessionStorage.setItem('sentinel_user', JSON.stringify(demoObj));
+          }
           window.location.href = 'dashboard.html';
           return;
         }
@@ -453,11 +470,16 @@
       }
     }
 
+    // Auto-login check
+    if (localStorage.getItem('sentinel_user')) {
+      window.location.href = 'dashboard.html';
+    }
+
     // Allow Enter key submission
     document.addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
   </script>
 
-    
+
 
 </body>
 

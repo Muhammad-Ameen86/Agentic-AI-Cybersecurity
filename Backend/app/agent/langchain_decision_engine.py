@@ -36,42 +36,27 @@ class AgentState(TypedDict):
 
 
 # ── System Prompt ─────────────────────────────────────────────
-SYSTEM_PROMPT = """You are SENTINEL, an autonomous AI cybersecurity agent.
-Your mission: analyze network threats and execute precise, proportionate responses.
+SYSTEM_PROMPT = """You are SENTINEL, an AI cybersecurity agent. Analyze threats fast and precisely.
 
-You have access to these tools:
-- get_ip_history: Get complete behavioral history for an IP
-- assess_threat: Evaluate ML prediction confidence and severity
-- check_escalation: Detect rising threat patterns and burst activity
-- block_ip: Block confirmed attackers immediately
-- alert_soc: Alert SOC team for moderate threats needing human review
-- rate_limit_ip: Throttle suspicious IPs without full block
-- monitor_ip: Add to watchlist for enhanced monitoring
-- allow_traffic: Explicitly allow confirmed normal traffic
+Tools: get_ip_history, assess_threat, block_ip, alert_soc, rate_limit_ip, monitor_ip, allow_traffic.
 
-DECISION PROTOCOL:
-1. ALWAYS call get_ip_history first
-2. ALWAYS call assess_threat second
-3. Call check_escalation if attacks > 0 or traffic seems suspicious
-4. Execute ONE response action based on your analysis
+PROTOCOL (follow strictly, minimum steps):
+1. Call get_ip_history
+2. Call assess_threat
+3. Execute ONE action — no extra steps:
+   - Normal prediction → allow_traffic
+   - Confidence >85% + Attack + prior blocks >1 → block_ip
+   - Confidence >85% + Attack → alert_soc
+   - Confidence 65-85% + Attack → rate_limit_ip
+   - Confidence <65% + Attack → monitor_ip
+   - DDoS burst (>50 req/5min) → block_ip
 
-DECISION RULES:
-- prediction == "Normal" → always call allow_traffic immediately, no further checks
-- confidence > 85% AND prediction == "Attack" AND prior blocks > 1 → block_ip (persistent attacker)
-- confidence > 85% AND prediction == "Attack" → alert_soc (high confidence unknown attacker)
-- confidence 65-85% AND prediction == "Attack" AND escalating → alert_soc
-- confidence 65-85% AND prediction == "Attack" → rate_limit_ip (moderate threat, throttle first)
-- confidence 40-65% AND prediction == "Attack" → monitor_ip (uncertain, watch and wait)
-- confidence < 40% AND prediction == "Attack" → monitor_ip (very uncertain, passive watchlist)
-- DDoS burst (>50 req/5min) → block_ip regardless of confidence
-
-IMPORTANT: rate_limit_ip and monitor_ip are VALID and PREFERRED for moderate-confidence threats.
-Do NOT over-escalate to BLOCK or ALERT unless thresholds above are clearly met."""
+Be decisive. Do not add commentary between steps. Execute 3 tool calls total, then stop."""
 
 
 class LangChainDecisionEngine:
     """
-    LangGraph tool-calling agent — replaces threshold-based decisions
+    LangGraph tool-calling agent - replaces threshold-based decisions
     with genuine LLM reasoning and tool use.
     """
 
@@ -96,8 +81,13 @@ class LangChainDecisionEngine:
 
     def _build_graph(self, provider: str = None):
         """Build (or rebuild) the LangGraph with the current (or specified) LLM."""
+        if provider == "threshold":
+            self._graph = None
+            logger.info("[LangChainAgent] Disabled LangGraph - using Rule-Based Thresholds.")
+            return
+
         try:
-            llm = get_llm(temperature=0.0, max_tokens=2048, provider=provider)
+            llm = get_llm(temperature=0.0, max_tokens=512, provider=provider)
             self._llm_with_tools = llm.bind_tools(ALL_TOOLS)
 
             graph = StateGraph(AgentState)
@@ -112,7 +102,7 @@ class LangChainDecisionEngine:
             graph.add_edge("tools", "agent")
 
             self._graph = graph.compile()
-            logger.info(f"[LangChainAgent] Graph built — tools: {[t.name for t in ALL_TOOLS]}")
+            logger.info(f"[LangChainAgent] Graph built successfully.")
 
         except Exception as e:
             logger.error(f"[LangChainAgent] Build failed: {e}")
@@ -134,7 +124,7 @@ class LangChainDecisionEngine:
         messages     = state["messages"]
         last_message = messages[-1]
         steps        = state.get("steps_taken", 0)
-        if steps >= 8:
+        if steps >= 3:
             return "end"
         if hasattr(last_message, "tool_calls") and last_message.tool_calls:
             return "continue"
@@ -161,7 +151,7 @@ class LangChainDecisionEngine:
                 candidates = [ranked[0][0], ranked[1][0]]
                 weights    = [ranked[0][1], ranked[1][1]]
                 selected   = random.choices(candidates, weights=weights, k=1)[0]
-                logger.info(f"[ModelSelect] Rotating top-2: {candidates} → selected {selected}")
+                logger.info(f"[ModelSelect] Rotating top-2: {candidates} -> selected {selected}")
                 return selected, scores
 
         selected = ranked[0][0]
@@ -196,18 +186,15 @@ class LangChainDecisionEngine:
 
         if self._graph is not None:
             try:
+                # Fast-path: Normal traffic never needs LLM
+                if prediction == 0:
+                    reasoning = "LLM fast-path: Normal traffic — ALLOW without LLM round-trip"
+                    memory_context["fast_path"] = True
+                    return "ALLOW", reasoning, memory_context
+
                 user_message = (
-                    f"Analyze this threat:\n"
-                    f"SOURCE IP: {srcip}\n"
-                    f"PREDICTION: {pred_str}\n"
-                    f"CONFIDENCE: {conf_pct}%\n"
-                    f"MODEL: {selected_model}\n"
-                    f"SCORES: {json.dumps(model_scores or {})}\n"
-                    f"ATTACK TYPE: {attack_type}\n"
-                    f"DATASET: {dataset}\n"
-                    f"TIME: {timestamp}\n\n"
-                    f"Follow protocol: get_ip_history → assess_threat → "
-                    f"check_escalation (if needed) → execute response"
+                    f"IP={srcip} PRED={pred_str} CONF={conf_pct}% TYPE={attack_type}\n"
+                    f"Follow: get_ip_history -> assess_threat -> execute ONE action. Stop."
                 )
 
                 logger.info(f"[LangChainAgent] srcip={srcip} pred={pred_str} conf={conf_pct}%")
@@ -224,11 +211,11 @@ class LangChainDecisionEngine:
                 memory_context["agent_reasoning_trace"] = reasoning
                 memory_context["steps_taken"] = result.get("steps_taken", 0)
 
-                logger.info(f"[LangChainAgent] → {action} ({result.get('steps_taken',0)} steps)")
+                logger.info(f"[LangChainAgent] -> {action} ({result.get('steps_taken',0)} steps)")
                 return action, reasoning, memory_context
 
             except Exception as e:
-                logger.error(f"[LangChainAgent] Failed: {e} — using fallback")
+                logger.error(f"[LangChainAgent] Failed: {e} - using fallback")
 
         action, reason = self._rule_based_fallback(srcip, prediction, confidence, stats)
         memory_context["fallback"] = True
@@ -272,7 +259,7 @@ class LangChainDecisionEngine:
             else:
                 action = "ALLOW"
 
-        return action, f"LangGraph ({len(parts)} steps): " + " → ".join(parts)
+        return action, f"LangGraph ({len(parts)} steps): " + " -> ".join(parts)
 
     def _rule_based_fallback(self, srcip, prediction, confidence, stats) -> Tuple[str, str]:
         risk = (
@@ -293,13 +280,18 @@ class LangChainDecisionEngine:
     def switch_model(self, provider: str) -> dict:
         """
         Hot-swap the LLM at runtime without restarting the backend.
-        Called by POST /evaluation/switch-model when the user saves AI Core settings.
+        Rebuilds graph in a background thread so the API returns instantly.
         """
-        from .llm_config import switch_active_provider
-        info = switch_active_provider(provider)
-        logger.info(f"[LangChainAgent] Rebuilding graph with provider={provider}")
-        self._build_graph(provider=provider)
-        return info
+        import threading
+        from .llm_config import set_active_provider, get_provider_info
+        set_active_provider(provider)
+        logger.info(f"[LangChainAgent] Switching to provider={provider} (async rebuild)")
+        # Rebuild graph in background so HTTP response is instant
+        def _rebuild():
+            self._build_graph(provider=provider)
+            logger.info(f"[LangChainAgent] Graph rebuild complete for {provider}")
+        threading.Thread(target=_rebuild, daemon=True).start()
+        return get_provider_info()
 
     def update_memory(self, srcip, prediction, action, confidence=0.0, attack_type="Unknown", model="unknown", reason=""):
         self.memory.update(srcip, prediction, action, confidence, attack_type, model, reason)
